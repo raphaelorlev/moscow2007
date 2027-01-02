@@ -16,6 +16,7 @@ import {loopYard} from './cheryomushki-loop.ts'
 import {academicSquare} from './academic-square.ts'
 import {railHomeYard} from './kanatchikovo-homes.ts'
 import {detailsRioMall} from './details-rio-mall.ts'
+import {detailsTramProf} from './details-tram-prof.ts'
 import {stationYard} from './kanatchikovo-station.ts'
 import {detailsShvernika} from './details-shvernika.ts'
 import {rioParking} from './rio.ts'
@@ -245,6 +246,7 @@ export class City {
     kosyginaYard(key,patch)
     rioParking(b,key,{decor:patch,plates:patch.plates,roads:this.roads,world:this.world})
     detailsRioMall(b,key,patch)
+    detailsTramProf(b,key,patch,patch.plates,this.roads)
     drawAprons(b,key,{decor:patch,roads:this.roads,world:this.world})
     detailsRio(b,key,patch,this.roads,this.world)
     stationYard(b,key,{decor:patch,roads:this.roads})

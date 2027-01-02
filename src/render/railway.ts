@@ -14,6 +14,7 @@ import {savelovoBridge,octoberTracks} from './petro-rail.ts'
 import {railViaduct} from './luzhniki-rail.ts'
 import {railLine} from './rail-line.ts'
 import {ownMasts} from './details-rio.ts'
+import {slung} from './details-tram-prof.ts'
 import {support} from './rail-support.ts'
 
 /** Обе головки рельса разрезаются по тем же граням, что и балласт.
@@ -113,7 +114,7 @@ export function track(b:Batch,f:Feature,tram:boolean,g:Roads,world:CityData,deco
         }
         if((c-a)<9)continue
         const [ax,,az]=at(a,0,0)
-        if(photographedMasts(ax,az))continue
+        if(photographedMasts(ax,az)||slung(ax,az))continue
         if((ax-lastPoleX)**2+(az-lastPoleZ)**2<15**2)continue
         const detached=separate||ramp&&b.profile!(ax,az)>.7
         // У стрелки ближняя сторона бывает занята вторым путём.
